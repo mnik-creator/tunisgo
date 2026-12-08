@@ -285,8 +285,75 @@
   "widget_title": "Mes trains",
   "widget_empty": "Ajoutez un train aux favoris pour le voir ici",
   "widget_tomorrow": "demain",
+  "widget_board_title": "Départs",
+  "@widget_board_title": {"description": "Home-screen widget header, as on a station departure board"},
+  "widget_col_train": "Train",
+  "widget_col_destination": "Destination",
+  "widget_col_departure": "Départ",
+  "widget_live": "En direct",
+  "widget_next": "Prochain",
+  "widget_delay": "+{minutes} min",
+  "@widget_next": {"description": "Header of the 2x2 widget showing the next favourite train"},
+  "@widget_delay": {"description": "2x2 widget status pill for a late train", "placeholders": {"minutes": {"type": "int"}}},
+  "@widget_col_departure": {"description": "Widget column header: departure time"},
   "widget_day_names": "lun,mar,mer,jeu,ven,sam,dim",
   "@widget_day_names": {
     "description": "Short weekday names Monday..Sunday, comma-separated, for the home-screen widget"
+  },
+  "departs_in_minutes": "dans {minutes} min",
+  "@departs_in_minutes": {
+    "description": "Result card: time until the train leaves, under an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "departs_in_hours": "dans {hours} h {minutes} min",
+  "@departs_in_hours": {
+    "description": "Result card: time until the train leaves, hours and minutes",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "departs_in_days": "dans {days} j",
+  "@departs_in_days": {
+    "description": "Result card: days until the train leaves",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "departs_now": "départ maintenant",
+  "@departs_now": {
+    "description": "Result card: the train leaves this minute"
+  },
+  "departed_already": "déjà parti",
+  "@departed_already": {
+    "description": "Result card: the train has already left"
+  },
+  "trip_travel_time": "Trajet {duration}",
+  "@trip_travel_time": {
+    "description": "Trip sheet: time from boarding to alighting stop, e.g. \"1h05\"",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "trip_stops_until_exit": "{count, plural, =1{Descente au prochain arrêt} other{Descente dans {count} arrêts}}",
+  "@trip_stops_until_exit": {
+    "description": "Trip sheet: stops until the rider gets off (the destination counts)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

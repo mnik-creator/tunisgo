@@ -47,6 +47,18 @@ class TripDetailBottomSheet extends ConsumerWidget {
   /// Only today's trips get a train position on the timeline.
   final bool isToday;
 
+  /// Stops after boarding up to and including the alighting stop; the whole
+  /// line when the trip wasn't searched between two stations.
+  int? _stopsUntilExit(List<StopTime>? stopTimes) {
+    if (stopTimes == null || stopTimes.isEmpty) return null;
+    final from = trip.fromStopSeq;
+    final to = trip.toStopSeq;
+    if (from == null || to == null) return stopTimes.length - 1;
+    return stopTimes
+        .where((st) => st.stopNumber > from && st.stopNumber <= to)
+        .length;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context);
@@ -139,11 +151,29 @@ class TripDetailBottomSheet extends ConsumerWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${loc.train_number} ${trip.trainNumber} · $durationStr',
+                          '${loc.train_number} ${trip.trainNumber}',
                           style: TextStyle(
                             fontSize: 14,
                             color: Colors.white.withValues(alpha: 0.85),
                           ),
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            _HeaderChip(
+                              icon: Icons.timer_outlined,
+                              label: loc.trip_travel_time(durationStr),
+                            ),
+                            if (_stopsUntilExit(stopTimesAsync.valueOrNull)
+                                case final n? when n > 0)
+                              _HeaderChip(
+                                icon: Icons.signpost_outlined,
+                                label: loc.trip_stops_until_exit(n),
+                              ),
+                          ],
                         ),
                         if (isEstimatedTrip(trip.tripCode)) ...[
                           const SizedBox(height: 6),
@@ -663,6 +693,39 @@ class _ActionButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       onPressed: onTap,
+    );
+  }
+}
+
+/// White pill on the gradient header.
+class _HeaderChip extends StatelessWidget {
+  const _HeaderChip({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: Colors.white),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

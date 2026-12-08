@@ -9,7 +9,13 @@
 <h1 align="center">TunisGO</h1>
 
 <p align="center">
-  Train, metro and TGM timetables for Tunisia — offline, with live train delays.<br>
+  <b>Move Smarter. Explore Tunisia.</b><br>
+  <span dir="rtl">كل تونس أقرب مع TunisGO.</span>
+</p>
+
+<p align="center">
+  SNCFT train timetables for Tunisia with live train delays, plus estimated metro and TGM
+  times — offline.<br>
   <a href="https://play.google.com/store/apps/details?id=com.tunisgo">Google Play</a> ·
   <a href="https://tunisgo.pages.dev">Website</a> ·
   <a href="CHANGELOG.md">Changelog</a>
@@ -23,11 +29,13 @@ is stored on the phone, so search works without internet.
 
 - **Trip search** between any two stations: departure and arrival, duration, train
   number, every stop and the fare where it is known.
-- **SNCFT trains** — main lines and the Tunis and Sahel suburban lines, 150 stations.
+- **SNCFT trains** — main lines and the Tunis and Sahel suburban lines; with the TGM,
+  more than 150 railway stations ([how they are counted](#data)).
 - **TRANSTU light metro (M1–M6) and TGM** — 81 stops. TRANSTU publishes only the first
-  and last departures and the headway, so times at each stop are estimated and marked
-  "estimated" in the app.
-- **Live delays** — departure board and trip details show late and cancelled SNCFT trains.
+  and last departures and the peak headway, so times at each stop are estimates, not
+  guaranteed arrivals. Search results, trip details and Lines mark them as estimated.
+- **Live delays** — departure board and trip details show late and cancelled SNCFT
+  trains. There is no live data for the metro or the TGM.
 - **Lines** — every line with its full timetable, both directions.
 - **Reminders and favorites** — save daily trains and get a notification before departure.
 - **Home-screen widget** (Android) with your next favorite trains.
@@ -125,6 +133,17 @@ android/fastlane Play listing texts, screenshots and release notes
 ```
 
 ## Data
+
+| Time in the app | Kind | Source |
+|-----------------|------|--------|
+| SNCFT timetable | Planned | Timetables published by SNCFT |
+| SNCFT delays and cancellations | Live, needs internet | Real-time data published by SNCFT |
+| Metro and TGM first/last departure, peak headway | Official | TRANSTU poster |
+| Metro and TGM time at each stop | Estimated, not guaranteed | Calculated by TunisGO; the peak headway is applied all day |
+
+Stations: more than 150 railway stations (SNCFT and TGM), plus the light metro stops. Only
+stations with trains in the current timetable are counted; `sncft.db` also lists freight
+yards, technical points and stations with no train this season.
 
 - **SNCFT** timetables are compiled from public SNCFT timetables (winter 2026-2027).
 - **TRANSTU** times are generated from the official TRANSTU poster "Marche horaire hiver

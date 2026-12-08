@@ -3,8 +3,8 @@ TunisGO is a train, metro and TGM timetable app for Tunisia. Check SNCFT train s
 ✦ TRAIN SCHEDULES FOR ALL OF TUNISIA
 • Search trains between two stations: departure and arrival times, duration, train number and every stop
 • Station timetable: all departures and arrivals at your station
-• Main lines and suburban trains: Tunis, Sousse, Monastir, Mahdia, Sfax, Gabès, Gafsa, Tozeur, Bizerte, Béja, Jendouba, Ghardimaou, Kasserine, Nabeul, Hammamet, Banlieue Sud (Hammam-Lif, Borj Cédria) and more
-• Around 240 stations of the SNCFT network
+• Main lines and suburban trains: Tunis, Sousse, Monastir, Mahdia, Sfax, Gabès, Gafsa, Tozeur, Bizerte, Béja, Jendouba, Ghardimaou, Nabeul, Hammamet, Banlieue Sud (Hammam-Lif, Borj Cédria) and more
+• More than 150 railway stations (SNCFT and TGM)
 • Winter, summer and Ramadan timetables, updated automatically
 
 ✦ LIGHT METRO AND TGM (TRANSTU)

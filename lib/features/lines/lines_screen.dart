@@ -625,6 +625,11 @@ class _ScheduleGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final midW = constraints.maxWidth - _leftW - (_timeW + _deltaW);
+        // Few trains: widen the columns so the header band and row lines
+        // run edge to edge instead of stopping after the last train.
+        final colW = data.trips.isEmpty
+            ? _colW
+            : (midW / data.trips.length).clamp(_colW, double.infinity);
         return SingleChildScrollView(
           controller: scrollController,
           child: Row(
@@ -752,7 +757,7 @@ class _ScheduleGrid extends StatelessWidget {
                         children: data.trips
                             .map(
                               (t) => Container(
-                                width: _colW,
+                                width: colW,
                                 height: _hdrH,
                                 color: bgHeader,
                                 alignment: Alignment.center,
@@ -775,7 +780,7 @@ class _ScheduleGrid extends StatelessWidget {
                         children: data.trips.map((t) {
                           final sym = _daySymbol(t.serviceDays);
                           return Container(
-                            width: _colW,
+                            width: colW,
                             height: _hdrH,
                             color: bgHeader,
                             alignment: Alignment.center,
@@ -796,7 +801,7 @@ class _ScheduleGrid extends StatelessWidget {
                           children: data.trips.map((t) {
                             final time = data.times[t.id]?[s.id] ?? '';
                             return Container(
-                              width: _colW,
+                              width: colW,
                               height: _rowH,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(

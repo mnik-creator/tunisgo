@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed flap height: rows spread over the widget, flaps stay low and
+         do not stretch when the widget is made taller. -->
+    <dimen name="widget_flap_height">22dp</dimen>
+    <!-- 2×2 widget: the four large time flaps. -->
+    <dimen name="widget_big_flap_height">44dp</dimen>
+</resources>

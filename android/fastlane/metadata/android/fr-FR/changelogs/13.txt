@@ -1,0 +1,4 @@
+• Nouveaux widgets inspirés du tableau des départs de la gare de Tunis : un tableau 4×2 avec vos trois prochains trains favoris et un 2×2 avec le prochain
+• Retards et suppressions en direct tant que les données sont fraîches ; langue de l'appli, thème clair ou sombre du téléphone
+• Les résultats affichent le compte à rebours avant le départ ; la fiche du trajet indique la durée et le nombre d'arrêts
+• Correctif : plus de rappels pour les trains retirés

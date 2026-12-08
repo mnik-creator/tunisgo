@@ -6,6 +6,7 @@ import re
 import sqlite3
 
 DB = pathlib.Path(__file__).resolve().parents[2] / "assets/db/sncft.db"
+TRANSTU_DB = DB.with_name("transtu.db")
 
 # slug, station ids, names (en, fr, ar, ru)
 CITIES = [
@@ -117,6 +118,24 @@ def build_routes():
     season = db.execute("SELECT value FROM metadata WHERE key='description'").fetchone()
     db.close()
     return routes, (season[0] if season else "")
+
+
+def station_counts():
+    """Counts the site may advertise; only stops with at least one trip. "over" is the
+    number of railway stations (SNCFT + TGM) rounded down to 50 ("more than 150"),
+    "transtu" all metro and TGM stops. Don't count SNCFT rows in `stops`: 90 of the 240
+    are freight yards, technical points or stations without trains."""
+    db = sqlite3.connect(DB)
+    sncft = db.execute("SELECT COUNT(DISTINCT stop_id) FROM stop_times").fetchone()[0]
+    db.close()
+    db = sqlite3.connect(TRANSTU_DB)
+    transtu = db.execute("SELECT COUNT(DISTINCT stop_id) FROM stop_times").fetchone()[0]
+    tgm = db.execute(
+        "SELECT COUNT(DISTINCT st.stop_id) FROM stop_times st JOIN trips t ON t.id = st.trip_id "
+        "WHERE t.trip_id LIKE 'tgm%'"
+    ).fetchone()[0]
+    db.close()
+    return {"over": (sncft + tgm - 1) // 50 * 50, "transtu": transtu}
 
 
 def city(slug):

@@ -209,5 +209,19 @@
   "widget_title": "My trains",
   "widget_empty": "Add a train to favourites to see it here",
   "widget_tomorrow": "tomorrow",
-  "widget_day_names": "Mon,Tue,Wed,Thu,Fri,Sat,Sun"
+  "widget_board_title": "Departures",
+  "widget_col_train": "Train",
+  "widget_col_destination": "Destination",
+  "widget_col_departure": "Departs",
+  "widget_live": "Live",
+  "widget_next": "Next",
+  "widget_delay": "+{minutes} min",
+  "widget_day_names": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+  "departs_in_minutes": "in {minutes} min",
+  "departs_in_hours": "in {hours} h {minutes} min",
+  "departs_in_days": "in {days} d",
+  "departs_now": "departing now",
+  "departed_already": "already left",
+  "trip_travel_time": "Travel time {duration}",
+  "trip_stops_until_exit": "{count, plural, =1{Get off at the next stop} other{Get off after {count} stops}}"
 }

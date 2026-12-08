@@ -632,6 +632,8 @@ class _TripSearchTabState extends ConsumerState<TripSearchTab> {
                       if (_lateTrain() case final late?)
                         TripResultCard(
                           trip: late,
+                          date: _date,
+                          anyDay: _date == null,
                           onTap: () => _openTrip(late),
                         ),
                       Builder(
@@ -662,6 +664,8 @@ class _TripSearchTabState extends ConsumerState<TripSearchTab> {
                               final trip = filtered[tripIndex];
                               return TripResultCard(
                                 trip: trip,
+                                date: _date,
+                                anyDay: _date == null,
                                 onTap: () => _openTrip(trip),
                               );
                             },

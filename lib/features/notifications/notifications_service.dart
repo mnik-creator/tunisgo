@@ -4,7 +4,12 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-enum ScheduleNotificationResult { success, alreadyPassed, departureTooSoon, failed }
+enum ScheduleNotificationResult {
+  success,
+  alreadyPassed,
+  departureTooSoon,
+  failed,
+}
 
 class NotificationsService {
   NotificationsService._();
@@ -17,8 +22,9 @@ class NotificationsService {
     if (_initialized) return;
     tz_data.initializeTimeZones();
 
-    const androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const darwinSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
@@ -43,14 +49,18 @@ class NotificationsService {
   /// Returns true if permission was granted.
   Future<bool> requestPermission() async {
     await init();
-    final androidPlugin = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (androidPlugin != null) {
       final granted = await androidPlugin.requestNotificationsPermission();
       return granted ?? false;
     }
-    final iosPlugin = _plugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
+    final iosPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
     if (iosPlugin != null) {
       final granted = await iosPlugin.requestPermissions(
         alert: true,
@@ -92,10 +102,14 @@ class NotificationsService {
       departureMinutes % 60,
     );
 
-    if (!departureDateTime.isAfter(now)) return ScheduleNotificationResult.alreadyPassed;
-    final notifyAt = departureDateTime.subtract(Duration(minutes: minutesBefore));
+    if (!departureDateTime.isAfter(now))
+      return ScheduleNotificationResult.alreadyPassed;
+    final notifyAt = departureDateTime.subtract(
+      Duration(minutes: minutesBefore),
+    );
     // The reminder itself must still be ahead of us.
-    if (!notifyAt.isAfter(now)) return ScheduleNotificationResult.departureTooSoon;
+    if (!notifyAt.isAfter(now))
+      return ScheduleNotificationResult.departureTooSoon;
 
     const androidDetails = AndroidNotificationDetails(
       'departures',
@@ -196,8 +210,10 @@ class NotificationsService {
   // Uses exact alarms if SCHEDULE_EXACT_ALARM is granted (Android 12+),
   // otherwise falls back to inexact — both modes fire when the app is closed.
   Future<AndroidScheduleMode> _resolveScheduleMode() async {
-    final androidPlugin = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (androidPlugin == null) return AndroidScheduleMode.exactAllowWhileIdle;
     final canExact = await androidPlugin.canScheduleExactNotifications();
     return canExact == true
@@ -205,5 +221,29 @@ class NotificationsService {
         : AndroidScheduleMode.inexactAllowWhileIdle;
   }
 
-  Future<void> cancel(int id) => _plugin.cancel(id);
+  Future<void> cancel(int id) async {
+    await init();
+    await _plugin.cancel(id);
+  }
+
+  /// Cancels every pending notification whose id is not in [keep]. Clears
+  /// reminders left behind when the lists and the OS schedule drift apart
+  /// (e.g. a cancel that failed, or a trip that left the timetable).
+  Future<void> cancelAllExcept(Set<int> keep) async {
+    await init();
+    try {
+      final pending = await _plugin.pendingNotificationRequests();
+      for (final p in pending) {
+        if (!keep.contains(p.id)) await _plugin.cancel(p.id);
+      }
+    } catch (_) {
+      // Best effort: the next sync tries again.
+    }
+  }
 }
+
+/// Notification id of a one-off "Notify me" reminder for [tripId].
+int reminderNotificationId(String tripId) => tripId.hashCode;
+
+/// Notification id of the daily reminder of favourite [tripId].
+int dailyNotificationId(String tripId) => 'daily_$tripId'.hashCode;

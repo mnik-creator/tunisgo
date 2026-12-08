@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_title">Mes trains</string>
+    <string name="widget_title">Départs</string>
     <string name="widget_empty">Ajoutez un train aux favoris pour le voir ici</string>
-    <string name="widget_description">Prochain train favori</string>
+    <string name="widget_description">Tableau des départs de vos trains favoris</string>
+    <string name="widget_col_train">Train</string>
+    <string name="widget_col_destination">Destination</string>
+    <string name="widget_col_departure">Départ</string>
+    <string name="widget_board_label">Tableau des départs</string>
+    <string name="widget_small_label">Prochain train</string>
+    <string name="widget_small_description">Votre prochain train favori</string>
+    <string name="widget_next">Prochain</string>
+    <string name="widget_alt_next">القطار القادم</string>
+    <string name="widget_live">En direct</string>
+    <string name="widget_alt">انطلاق القطارات</string>
 </resources>

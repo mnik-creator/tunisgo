@@ -70,13 +70,28 @@
             </intent-filter>
         </receiver>
         <!-- Home-screen widget: next favourite trains (lib/features/widget/home_widget_service.dart). -->
-        <receiver android:name=".NextTrainWidgetProvider" android:exported="false">
+        <receiver
+            android:name=".NextTrainWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_board_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/next_train_widget_info" />
+        </receiver>
+        <!-- 2×2 widget: the next favourite train only (same data as above). -->
+        <receiver
+            android:name=".NextTrainSmallWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_train_widget_small_info" />
         </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_title">Мои поезда</string>
+    <string name="widget_title">Отправление</string>
     <string name="widget_empty">Добавьте поезд в избранное, чтобы видеть его здесь</string>
-    <string name="widget_description">Ближайший избранный поезд</string>
+    <string name="widget_description">Табло отправления избранных поездов</string>
+    <string name="widget_col_train">Поезд</string>
+    <string name="widget_col_destination">Направление</string>
+    <string name="widget_col_departure">Время</string>
+    <string name="widget_board_label">Табло отправления</string>
+    <string name="widget_small_label">Следующий поезд</string>
+    <string name="widget_small_description">Ваш следующий избранный поезд</string>
+    <string name="widget_next">Следующий</string>
+    <string name="widget_alt_next">القطار القادم</string>
+    <string name="widget_live">Онлайн</string>
+    <string name="widget_alt">انطلاق القطارات</string>
 </resources>

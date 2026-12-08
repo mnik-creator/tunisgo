@@ -190,5 +190,19 @@
   "widget_title": "Мои поезда",
   "widget_empty": "Добавьте поезд в избранное, чтобы видеть его здесь",
   "widget_tomorrow": "завтра",
-  "widget_day_names": "пн,вт,ср,чт,пт,сб,вс"
+  "widget_board_title": "Отправление",
+  "widget_col_train": "Поезд",
+  "widget_col_destination": "Направление",
+  "widget_col_departure": "Время",
+  "widget_live": "Онлайн",
+  "widget_next": "Следующий",
+  "widget_delay": "+{minutes} мин",
+  "widget_day_names": "пн,вт,ср,чт,пт,сб,вс",
+  "departs_in_minutes": "через {minutes} мин",
+  "departs_in_hours": "через {hours} ч {minutes} мин",
+  "departs_in_days": "через {days} дн.",
+  "departs_now": "отправляется",
+  "departed_already": "уже ушёл",
+  "trip_travel_time": "В пути {duration}",
+  "trip_stops_until_exit": "{count, plural, one{Выход через {count} остановку} few{Выход через {count} остановки} other{Выход через {count} остановок}}"
 }

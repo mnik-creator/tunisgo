@@ -5,6 +5,18 @@ All notable changes to TunisGO will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-08
+
+### Added
+- Home-screen widgets styled after the split-flap departure board at Tunis station (Android): a 4×2 board with the next three favourite trains and a 2×2 "next train". Live delays and cancellations show only while the app's live data is fresh; labels follow the app language, colours follow the system light/dark theme.
+- Search results count down to departure; the trip sheet shows travel time and "get off after N stops".
+
+### Changed
+- Train-type badge on search results in Warm Gold for every type.
+
+### Fixed
+- Pending notifications for trains no longer in favourites or reminders are cancelled.
+
 ## [Unreleased]
 
 ### Added

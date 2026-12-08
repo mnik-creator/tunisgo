@@ -3,8 +3,8 @@ TunisGO, ce sont les horaires des trains, du métro et du TGM en Tunisie dans vo
 ✦ HORAIRES DES TRAINS DANS TOUTE LA TUNISIE
 • Recherche de trains entre deux gares : heures de départ et d'arrivée, durée, numéro du train et tous les arrêts
 • Horaires par gare : tous les départs et arrivées de votre gare
-• Grandes lignes et banlieue : Tunis, Sousse, Monastir, Mahdia, Sfax, Gabès, Gafsa, Tozeur, Bizerte, Béja, Jendouba, Ghardimaou, Kasserine, Nabeul, Hammamet, banlieue sud (Hammam-Lif, Borj Cédria) et plus encore
-• Environ 240 gares du réseau SNCFT
+• Grandes lignes et banlieue : Tunis, Sousse, Monastir, Mahdia, Sfax, Gabès, Gafsa, Tozeur, Bizerte, Béja, Jendouba, Ghardimaou, Nabeul, Hammamet, banlieue sud (Hammam-Lif, Borj Cédria) et plus encore
+• Plus de 150 gares ferroviaires (SNCFT et TGM)
 • Horaires d'hiver, d'été et du Ramadan, mis à jour automatiquement
 
 ✦ MÉTRO LÉGER ET TGM (TRANSTU)

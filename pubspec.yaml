@@ -2,7 +2,7 @@ name: tunis_go
 description: "Tunis GO - Unofficial SNCFT train schedule app for Tunisia."
 publish_to: 'none'
 
-version: 2.3.0+12
+version: 2.4.0+13
 
 environment:
   sdk: ^3.11.1

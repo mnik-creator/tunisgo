@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_title">قطاراتي</string>
+    <string name="widget_title">المغادرة</string>
     <string name="widget_empty">أضف قطارًا إلى المفضلة لتراه هنا</string>
-    <string name="widget_description">القطار المفضل التالي</string>
+    <string name="widget_description">لوحة انطلاق قطاراتك المفضلة</string>
+    <string name="widget_col_train">القطار</string>
+    <string name="widget_col_destination">الوجهة</string>
+    <string name="widget_col_departure">الانطلاق</string>
+    <string name="widget_board_label">لوحة المغادرة</string>
+    <string name="widget_small_label">القطار القادم</string>
+    <string name="widget_small_description">قطارك المفضل القادم</string>
+    <string name="widget_next">القادم</string>
+    <string name="widget_alt_next">PROCHAIN</string>
+    <string name="widget_live">مباشر</string>
+    <string name="widget_alt">DÉPARTS</string>
 </resources>

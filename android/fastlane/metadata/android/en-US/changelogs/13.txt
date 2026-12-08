@@ -1,0 +1,4 @@
+• New widgets styled after the departure board at Tunis station: a 4×2 board with your next three favourite trains and a 2×2 with the next one
+• Widgets show live delays and cancellations while the data is fresh, follow the app language and the phone's light or dark theme
+• Search results count down to departure; the trip sheet shows travel time and the number of stops
+• Fix: reminders for removed trains no longer fire

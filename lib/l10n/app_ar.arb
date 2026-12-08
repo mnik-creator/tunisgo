@@ -190,5 +190,19 @@
   "widget_title": "قطاراتي",
   "widget_empty": "أضف قطارًا إلى المفضلة لتراه هنا",
   "widget_tomorrow": "غدًا",
-  "widget_day_names": "الإثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد"
+  "widget_board_title": "المغادرة",
+  "widget_col_train": "القطار",
+  "widget_col_destination": "الوجهة",
+  "widget_col_departure": "الانطلاق",
+  "widget_live": "مباشر",
+  "widget_next": "القادم",
+  "widget_delay": "+{minutes} د",
+  "widget_day_names": "الإثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت,الأحد",
+  "departs_in_minutes": "بعد {minutes} د",
+  "departs_in_hours": "بعد {hours} س {minutes} د",
+  "departs_in_days": "بعد {days} يوم",
+  "departs_now": "يغادر الآن",
+  "departed_already": "غادر",
+  "trip_travel_time": "مدة الرحلة {duration}",
+  "trip_stops_until_exit": "{count, plural, =1{النزول في المحطة التالية} =2{النزول بعد محطتين} few{النزول بعد {count} محطات} other{النزول بعد {count} محطة}}"
 }

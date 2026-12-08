@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget, light theme ("Jour"): cream panel with light flaps and
+     navy text. Dark theme lives in values-night. -->
 <resources>
-    <color name="widget_bg">#F2FFFFFF</color>
-    <color name="widget_accent">#319349</color>
-    <color name="widget_text">#202124</color>
-    <color name="widget_text_secondary">#5F6368</color>
+    <color name="widget_bg">#FFF4F1EA</color>
+    <color name="widget_border">#FFE6DFD2</color>
+    <color name="widget_title">#FF101D2B</color>
+    <color name="widget_alt">#FFB07A2A</color>
+    <color name="widget_rule">#66C98A2E</color>
+    <color name="widget_label">#FF6D7884</color>
+    <color name="widget_colon">#FF101D2B</color>
+    <color name="widget_live_on">#FF138A5E</color>
+    <color name="widget_live_off">#80929CA6</color>
+    <color name="widget_empty_text">#FF6D7884</color>
+    <color name="widget_flap_top">#FFFFFFFF</color>
+    <color name="widget_flap_bottom">#FFEAE5DB</color>
+    <color name="widget_flap_edge">#FFD9D0BF</color>
+    <color name="widget_flap_split">#FFCFC6B6</color>
+    <!-- Text on flaps: navy on light flaps; gold and green darkened for contrast. -->
+    <color name="widget_flap_text">#FF101D2B</color>
+    <color name="widget_flap_gold">#FFB0731C</color>
+    <color name="widget_status_ok">#FF138A5E</color>
+    <color name="widget_status_muted">#FF6D7884</color>
+    <!-- 2×2 widget status pill backgrounds. -->
+    <color name="widget_pill_ok_bg">#24138A5E</color>
+    <color name="widget_pill_gold_bg">#29B0731C</color>
+    <color name="widget_pill_muted_bg">#146D7884</color>
 </resources>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TunisGO — widget concepts</title>
+<style>
+  :root{
+    --navy:#101D2B; --navy-2:#0A141F; --navy-3:#172738; --line:#22364B;
+    --emerald:#48D6A0; --gold:#E9A84B; --white:#FFFFFF; --muted:#8193A6;
+    --cond:"DIN Condensed","Barlow Condensed","Arial Narrow",sans-serif;
+    --din:"DIN Alternate","Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono",Menlo,monospace;
+    --ar:"Geeza Pro","Noto Sans Arabic",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--din);color:var(--white);
+    background:radial-gradient(120% 90% at 20% 10%,#3b5a72 0%,#1d3347 45%,#0d1824 100%);
+    min-height:100vh;padding:36px}
+  body.single{padding:24px;background:radial-gradient(120% 120% at 20% 10%,#3b5a72 0%,#1d3347 55%,#0d1824 100%)}
+  h1{font:600 22px var(--din);letter-spacing:.5px;margin-bottom:6px}
+  .sub{color:#b8c6d4;font-size:13px;margin-bottom:28px}
+  .grid{display:flex;flex-wrap:wrap;gap:34px 40px;align-items:flex-start}
+  .item{display:flex;flex-direction:column;gap:10px}
+  .cap{font-size:12px;color:#c9d5e0;letter-spacing:.3px}
+  .cap b{color:var(--gold);font-weight:700;margin-right:6px}
+  body.single .cap, body.single h1, body.single .sub{display:none}
+  body.single .item{display:none}
+  body.single .item.on{display:flex}
+
+  /* ---------- shared: split-flap ---------- */
+  .w{background:var(--navy);border-radius:24px;border:1px solid #1d3043;
+     box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+     overflow:hidden;position:relative}
+  .flap{position:relative;display:inline-flex;align-items:center;
+     background:linear-gradient(180deg,#203245 0%,#1a2a3b 49.2%,#060c13 49.2%,#060c13 50.8%,#152434 50.8%,#111e2c 100%);
+     border-radius:4px;color:var(--gold);font-family:var(--cond);font-weight:700;
+     box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.6);
+     line-height:1;overflow:hidden;white-space:nowrap}
+  .flap::before,.flap::after{content:"";position:absolute;top:calc(50% - 3px);width:2px;height:6px;background:#04080d;border-radius:1px}
+  .flap::before{left:2px}.flap::after{right:2px}
+  .digit{justify-content:center}
+  .white{color:var(--white)} .em{color:var(--emerald)} .gd{color:var(--gold)}
+  .ar{font-family:var(--ar);direction:rtl}
+
+  /* ---------- 1. Grandes lignes (4x2) ---------- */
+  .c1{width:360px;height:184px;padding:12px 14px}
+  .c1 .hd{display:flex;justify-content:space-between;align-items:baseline;
+     border-bottom:1px solid rgba(233,168,75,.35);padding-bottom:5px;margin-bottom:5px}
+  .c1 .hd .fr{font:700 15px var(--cond);letter-spacing:2.5px;color:var(--gold);padding-top:2px}
+  .c1 .hd .ar{font-size:12px;color:var(--gold);font-weight:600}
+  .c1 .cols,.c1 .row{display:grid;grid-template-columns:44px 1fr 92px 30px;gap:5px;align-items:center}
+  .c1 .cols{font:700 8.5px var(--din);letter-spacing:1.2px;color:var(--muted);margin-bottom:4px}
+  .c1 .cols span:nth-child(3){text-align:center}
+  .c1 .row{margin-bottom:5px;height:30px}
+  .c1 .row .flap{height:30px;font-size:19px;padding:3px 7px 0}
+  .c1 .times{display:flex;gap:2px;justify-content:center}
+  .c1 .times .flap{width:20px;padding:3px 0 0;justify-content:center}
+  .c1 .times .col{color:var(--gold);font:700 18px var(--cond);width:5px;text-align:center;padding-top:3px}
+  .c1 .st{width:30px;height:30px;padding:3px 0 0 !important;justify-content:center;font-size:14px !important}
+  .c1 .live{position:absolute;top:14px;right:118px;display:flex;gap:4px;align-items:center;font:700 8px var(--din);letter-spacing:1px;color:var(--emerald)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 6px var(--emerald)}
+
+  /* ---------- 2. Prochain train (2x2) ---------- */
+  .c2{width:184px;height:184px;padding:13px 13px 12px;display:flex;flex-direction:column}
+  .c2 .hd{display:flex;justify-content:space-between;align-items:center;font:700 10px var(--din);letter-spacing:1.6px;color:var(--gold)}
+  .c2 .hd .ar{font-size:11px;letter-spacing:0}
+  .c2 .big{display:flex;gap:3px;align-items:center;margin:12px 0 8px}
+  .c2 .big .flap{width:34px;height:50px;font-size:42px;padding-top:6px;color:var(--white)}
+  .c2 .big .col{font:700 34px var(--cond);color:var(--gold);width:8px;text-align:center;padding-top:6px}
+  .c2 .dest{height:24px;font-size:16px;padding:3px 8px 0;width:100%}
+  .c2 .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 9px 3px;font:700 11px var(--din)}
+  .pill.em{background:rgba(72,214,160,.14);color:var(--emerald)}
+  .pill.gd{background:rgba(233,168,75,.16);color:var(--gold)}
+  .num{font:700 11px var(--din);color:var(--muted);letter-spacing:.5px}
+
+  /* ---------- 3. Une ligne (4x1) ---------- */
+  .c3{width:360px;height:84px;padding:12px 14px;display:flex;align-items:center;gap:10px;border-radius:22px}
+  .c3 .lab{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding-right:10px;border-right:1px solid rgba(233,168,75,.35)}
+  .c3 .lab .ar{font-size:12px;color:var(--gold);font-weight:600}
+  .c3 .lab .fr{font:700 11px var(--cond);letter-spacing:2px;color:var(--gold)}
+  .c3 .flap{height:36px;font-size:22px;padding:4px 8px 0}
+  .c3 .tm{display:flex;gap:2px;align-items:center}
+  .c3 .tm .flap{width:22px;padding:4px 0 0;justify-content:center;color:var(--white)}
+  .c3 .tm .col{font:700 20px var(--cond);color:var(--gold);width:5px;text-align:center;padding-top:3px}
+  .c3 .in{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .c3 .in b{font:700 22px var(--cond);color:var(--emerald);line-height:1}
+  .c3 .in small{font:700 8.5px var(--din);color:var(--muted);letter-spacing:1px}
+
+  /* ---------- 4. LED dot-matrix (4x2) ---------- */
+  .c4{width:360px;height:184px;padding:12px 15px;background:
+      radial-gradient(circle,rgba(255,255,255,.035) 0.9px,transparent 1.2px) 0 0/4px 4px, #0A131D;}
+  .c4 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+  .c4 .hd .fr{font:700 12px var(--mono);letter-spacing:3px;color:var(--gold);text-shadow:0 0 8px rgba(233,168,75,.6)}
+  .c4 .hd .ar{font-size:12px;color:var(--gold);text-shadow:0 0 8px rgba(233,168,75,.6)}
+  .c4 .row{display:grid;grid-template-columns:80px 1fr 86px;align-items:center;height:36px;border-top:1px dashed rgba(72,214,160,.14);
+      font-family:var(--mono);font-weight:700}
+  .c4 .row .t{font-size:19px;color:var(--gold);text-shadow:0 0 8px rgba(233,168,75,.65)}
+  .c4 .row .d{font-size:14px;letter-spacing:1px;color:var(--white);text-shadow:0 0 6px rgba(255,255,255,.35)}
+  .c4 .row .d small{display:block;font-size:8.5px;letter-spacing:1px;color:#6f8396;text-shadow:none;margin-top:1px}
+  .c4 .row .s{font-size:11px;letter-spacing:1px;text-align:right;color:var(--emerald);text-shadow:0 0 8px rgba(72,214,160,.7)}
+  .c4 .row .s.late{color:var(--gold);text-shadow:0 0 8px rgba(233,168,75,.7)}
+  .c4 .row.first .t{font-size:21px}
+  .blink{animation:none}
+
+  /* ---------- 5. Hero + liste (4x2) ---------- */
+  .c5{width:360px;height:184px;display:flex;flex-direction:column}
+  .c5 .band{background:var(--gold);color:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:6px 16px 5px}
+  .c5 .band .fr{font:700 13px var(--cond);letter-spacing:2.5px;padding-top:2px}
+  .c5 .band .ar{font-size:12px;font-weight:700}
+  .c5 .body{flex:1;display:grid;grid-template-columns:150px 1fr;gap:12px;padding:11px 14px 12px}
+  .c5 .hero{display:flex;flex-direction:column;gap:6px}
+  .c5 .hero .tm{display:flex;gap:2px;align-items:center}
+  .c5 .hero .tm .flap{width:30px;height:44px;font-size:36px;padding-top:5px;color:var(--white)}
+  .c5 .hero .tm .col{font:700 28px var(--cond);color:var(--gold);width:6px;text-align:center;padding-top:4px}
+  .c5 .hero .to{font:700 15px var(--cond);letter-spacing:1px;color:var(--white);padding-top:2px}
+  .c5 .hero .to span{color:var(--muted);font-size:11px;letter-spacing:.5px;margin-right:3px}
+  .c5 .list{display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding-left:12px}
+  .c5 .li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+  .c5 .li .flap{height:24px;font-size:16px;padding:3px 6px 0}
+  .c5 .li .d{font:700 13px var(--cond);letter-spacing:.8px;color:#d9e3ec;padding-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .c5 .li .d small{display:block;font:600 9px var(--din);letter-spacing:.3px;color:var(--muted);margin-top:1px}
+  .c5 .li .d .late{color:var(--gold)}
+
+  /* ---------- 6. Light / Day (4x2) ---------- */
+  .c6{width:360px;height:184px;padding:12px 14px;background:#F4F1EA;border-color:#e6dfd2;color:var(--navy)}
+  .c6 .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .c6 .hd .fr{font:700 15px var(--cond);letter-spacing:2.5px;color:var(--navy);padding-top:2px}
+  .c6 .hd .fr i{font-style:normal;color:#c98a2e}
+  .c6 .hd .ar{font-size:12px;color:#c98a2e;font-weight:700}
+  .c6 .row{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;height:36px;margin-bottom:5px}
+  .c6 .tm{display:flex;gap:2px;align-items:center}
+  .c6 .tm .flap{width:20px;height:30px;font-size:21px;padding-top:4px;justify-content:center;color:var(--white)}
+  .c6 .tm .col{font:700 18px var(--cond);color:var(--navy);width:5px;text-align:center;padding-top:3px}
+  .c6 .d{font:700 16px var(--cond);letter-spacing:1px;padding-top:2px}
+  .c6 .d small{display:block;font:600 9.5px var(--din);color:#6d7884;letter-spacing:.3px}
+  .c6 .pill.em{background:#d7f5e8;color:#138a5e}
+  .c6 .pill.gd{background:#fbe8cc;color:#9b6413}
+</style>
+</head>
+<body>
+<h1>TunisGO — нові концепти віджета «Départ Grandes Lignes»</h1>
+<p class="sub">Midnight Navy #101D2B · Emerald #48D6A0 · White #FFFFFF · Warm Gold #E9A84B — розділені «флапи» як на табло вокзалу Тунісу</p>
+
+<div class="grid">
+
+<!-- 1 -->
+<div class="item" id="c1">
+  <div class="cap"><b>01</b>Grandes Lignes — точна копія табло · 4×2</div>
+  <div class="w c1">
+    <div class="hd"><span class="fr">DÉPARTS</span><span class="ar">انطلاق القطارات</span></div>
+    <div class="live"><span class="dot"></span>LIVE</div>
+    <div class="cols"><span>TRAIN</span><span>DESTINATION</span><span>DÉPART</span><span></span></div>
+    <div class="row">
+      <span class="flap">501</span><span class="flap white">BORJ CEDRIA</span>
+      <span class="times"><span class="flap">0</span><span class="flap">7</span><span class="col">:</span><span class="flap">4</span><span class="flap">5</span></span>
+      <span class="flap st em">●</span>
+    </div>
+    <div class="row">
+      <span class="flap">12</span><span class="flap white">SOUSSE</span>
+      <span class="times"><span class="flap">0</span><span class="flap">8</span><span class="col">:</span><span class="flap">1</span><span class="flap">0</span></span>
+      <span class="flap st gd">+5</span>
+    </div>
+    <div class="row">
+      <span class="flap">E07</span><span class="flap white">ERRIADH</span>
+      <span class="times"><span class="flap">0</span><span class="flap">8</span><span class="col">:</span><span class="flap">3</span><span class="flap">2</span></span>
+      <span class="flap st em">●</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="item" id="c2">
+  <div class="cap"><b>02</b>Prochain train — один потяг · 2×2</div>
+  <div class="w c2">
+    <div class="hd"><span>PROCHAIN</span><span class="ar">القطار القادم</span></div>
+    <div class="big"><span class="flap digit">0</span><span class="flap digit">7</span><span class="col">:</span><span class="flap digit">4</span><span class="flap digit">5</span></div>
+    <span class="flap dest">→ BORJ CEDRIA</span>
+    <div class="ft"><span class="pill em"><span class="dot"></span>dans 12 min</span><span class="num">N° 501</span></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="item" id="c3">
+  <div class="cap"><b>03</b>Une ligne — один рядок табло · 4×1</div>
+  <div class="w c3">
+    <div class="lab"><span class="ar">انطلاق</span><span class="fr">DÉPART</span></div>
+    <span class="tm"><span class="flap">0</span><span class="flap">7</span><span class="col">:</span><span class="flap">4</span><span class="flap">5</span></span>
+    <span class="flap">HAMMAM-LIF</span>
+    <div class="in"><b>12′</b><small>N° 501</small></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="item" id="c4">
+  <div class="cap"><b>04</b>LED dot-matrix — нічне світіння · 4×2</div>
+  <div class="w c4">
+    <div class="hd"><span class="fr">DÉPART ▸ TUNIS VILLE</span><span class="ar">انطلاق</span></div>
+    <div class="row first"><span class="t">07:45</span><span class="d">BORJ CEDRIA<small>N° 501 · BANLIEUE SUD</small></span><span class="s">À L'HEURE</span></div>
+    <div class="row"><span class="t">08:10</span><span class="d">SOUSSE<small>N° 12 · GRANDES LIGNES</small></span><span class="s late">RETARD +5′</span></div>
+    <div class="row"><span class="t">08:32</span><span class="d">ERRIADH<small>N° E07 · RÉSEAU E</small></span><span class="s">DANS 59′</span></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="item" id="c5">
+  <div class="cap"><b>05</b>Hero + liste — головний потяг і наступні · 4×2</div>
+  <div class="w c5">
+    <div class="band"><span class="fr">DÉPART GRANDES LIGNES</span><span class="ar">انطلاق</span></div>
+    <div class="body">
+      <div class="hero">
+        <div class="tm"><span class="flap digit">0</span><span class="flap digit">7</span><span class="col">:</span><span class="flap digit">4</span><span class="flap digit">5</span></div>
+        <div class="to"><span>VERS</span>BORJ CEDRIA</div>
+        <span class="pill em" style="align-self:flex-start"><span class="dot"></span>dans 12 min</span>
+      </div>
+      <div class="list">
+        <div class="li"><span class="flap">08:10</span><span class="d">SOUSSE<small>N° 12 · <span class="late">+5 min</span></small></span></div>
+        <div class="li"><span class="flap">08:32</span><span class="d">ERRIADH<small>N° E07 · à l'heure</small></span></div>
+        <div class="li"><span class="flap">09:05</span><span class="d">SFAX<small>N° 5 · demain</small></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="item" id="c6">
+  <div class="cap"><b>06</b>Jour — світла версія для світлих шпалер · 4×2</div>
+  <div class="w c6">
+    <div class="hd"><span class="fr">DÉPARTS <i>·</i> TUNIS</span><span class="ar">انطلاق القطارات</span></div>
+    <div class="row">
+      <span class="tm"><span class="flap">0</span><span class="flap">7</span><span class="col">:</span><span class="flap">4</span><span class="flap">5</span></span>
+      <span class="d">BORJ CEDRIA<small>N° 501</small></span><span class="pill em">12 min</span>
+    </div>
+    <div class="row">
+      <span class="tm"><span class="flap">0</span><span class="flap">8</span><span class="col">:</span><span class="flap">1</span><span class="flap">0</span></span>
+      <span class="d">SOUSSE<small>N° 12</small></span><span class="pill gd">+5 min</span>
+    </div>
+    <div class="row">
+      <span class="tm"><span class="flap">0</span><span class="flap">8</span><span class="col">:</span><span class="flap">3</span><span class="flap">2</span></span>
+      <span class="d">ERRIADH<small>N° E07</small></span><span class="pill em">59 min</span>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+  const c = new URLSearchParams(location.search).get('c');
+  if (c) { document.body.classList.add('single'); document.getElementById(c).classList.add('on'); }
+</script>
+</body>
+</html>

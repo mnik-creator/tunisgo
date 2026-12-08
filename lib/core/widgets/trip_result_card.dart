@@ -1,5 +1,7 @@
 // Copyright (c) 2025 mnik-creator
 // Licensed under MIT — see LICENSE file
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,10 +17,22 @@ import '../../l10n/app_localizations.dart';
 import 'train_type_badge.dart';
 
 class TripResultCard extends ConsumerWidget {
-  const TripResultCard({required this.trip, required this.onTap, super.key});
+  const TripResultCard({
+    required this.trip,
+    required this.onTap,
+    this.date,
+    this.anyDay = false,
+    super.key,
+  });
 
   final Trip trip;
   final VoidCallback onTap;
+
+  /// Day the search is for (today when null).
+  final DateTime? date;
+
+  /// "Any day" search: count down to the next day the train runs.
+  final bool anyDay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,13 +49,6 @@ class TripResultCard extends ConsumerWidget {
             plannedHhmm: minutesToHHMM(trip.departureTime),
           );
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    // Wraps past midnight (23:45 -> 00:23 is 38 min, not -23h).
-    final durationMin = (trip.arrivalTime - trip.departureTime) % (24 * 60);
-    final hours = durationMin ~/ 60;
-    final mins = durationMin % 60;
-    final durationStr = hours > 0
-        ? '${hours}h${mins.toString().padLeft(2, '0')}'
-        : '${mins}min';
     final lineColor = LineColors.forCategory(
       isEstimatedTrip(trip.tripCode)
           ? LineCategory.transtu
@@ -191,12 +198,13 @@ class TripResultCard extends ConsumerWidget {
                         ),
                       ),
                       if (live != null) LiveStatusBadge(call: live, loc: loc),
-                      Text(
-                        durationStr,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey.shade600,
-                        ),
+                      _DepartsIn(
+                        trip: trip,
+                        date: anyDay ? null : (date ?? DateTime.now()),
+                        delayMinutes: (live?.delayMinutes ?? 0) > 0
+                            ? live!.delayMinutes
+                            : 0,
+                        accent: accent,
                       ),
                       Text(
                         '· ${servicesDaysLabel(trip.serviceDays, loc)}',
@@ -233,6 +241,117 @@ class TripResultCard extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// When [trip] leaves its boarding stop: on [date], or on the next day it
+/// runs when [date] is null. Null if it doesn't run in the coming week.
+DateTime? nextDepartureAt(Trip trip, DateTime? date, DateTime now) {
+  DateTime at(DateTime day) => DateTime(
+    day.year,
+    day.month,
+    day.day,
+  ).add(Duration(minutes: trip.departureTime));
+  if (date != null) return at(date);
+  for (var i = 0; i < 8; i++) {
+    final day = DateTime(now.year, now.month, now.day + i);
+    if (trip.serviceDays & (1 << (day.weekday - 1)) == 0) continue;
+    final t = at(day);
+    if (!t.isBefore(now.subtract(const Duration(minutes: 1)))) return t;
+  }
+  return null;
+}
+
+/// "in 12 min" / "in 1 h 05 min" / "in 2 d", refreshed every 30 s.
+class _DepartsIn extends StatefulWidget {
+  const _DepartsIn({
+    required this.trip,
+    required this.date,
+    required this.delayMinutes,
+    required this.accent,
+  });
+  final Trip trip;
+  final DateTime? date;
+  final int delayMinutes;
+  final Color? accent;
+
+  @override
+  State<_DepartsIn> createState() => _DepartsInState();
+}
+
+class _DepartsInState extends State<_DepartsIn> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(
+      const Duration(seconds: 30),
+      (_) => setState(() {}),
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
+    final now = DateTime.now();
+    final planned = nextDepartureAt(widget.trip, widget.date, now);
+    if (planned == null) return const SizedBox.shrink();
+    final at = planned.add(Duration(minutes: widget.delayMinutes));
+    // Round up: 4 min 10 s left reads "in 5 min".
+    final secs = at.difference(now).inSeconds;
+    final mins = secs <= 0 ? secs ~/ 60 : (secs + 59) ~/ 60;
+    final String label;
+    var departed = false;
+    if (mins < 0) {
+      label = loc.departed_already;
+      departed = true;
+    } else if (mins == 0) {
+      label = loc.departs_now;
+    } else if (mins < 60) {
+      label = loc.departs_in_minutes(mins);
+    } else if (mins < 24 * 60) {
+      label = loc.departs_in_hours(
+        mins ~/ 60,
+        (mins % 60).toString().padLeft(2, '0'),
+      );
+    } else {
+      label = loc.departs_in_days((mins / (24 * 60)).round());
+    }
+    final soon = !departed && mins <= 15;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.schedule,
+          size: 13,
+          color:
+              widget.accent ??
+              (soon ? const Color(0xFF10B981) : Colors.grey.shade600),
+        ),
+        const SizedBox(width: 3),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: soon ? FontWeight.w600 : FontWeight.normal,
+            color:
+                widget.accent ??
+                (departed
+                    ? Colors.grey.shade500
+                    : soon
+                    ? const Color(0xFF10B981)
+                    : Colors.grey.shade600),
+          ),
+        ),
+      ],
     );
   }
 }

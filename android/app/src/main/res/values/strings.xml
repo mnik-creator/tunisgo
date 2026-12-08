@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_title">My trains</string>
+    <string name="widget_title">Departures</string>
     <string name="widget_empty">Add a train to favourites to see it here</string>
-    <string name="widget_description">Next favourite train</string>
+    <string name="widget_description">Departure board of your favourite trains</string>
+    <string name="widget_col_train">Train</string>
+    <string name="widget_col_destination">Destination</string>
+    <string name="widget_col_departure">Departs</string>
+    <string name="widget_board_label">Departure board</string>
+    <string name="widget_small_label">Next train</string>
+    <string name="widget_small_description">Your next favourite train</string>
+    <string name="widget_next">Next</string>
+    <string name="widget_alt_next">القطار القادم</string>
+    <string name="widget_live">Live</string>
+    <string name="widget_alt">انطلاق القطارات</string>
 </resources>

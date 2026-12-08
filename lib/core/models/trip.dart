@@ -100,6 +100,8 @@ class Trip {
     this.mayArriveLate = false,
     this.tripCode = '',
     this.fromStationName,
+    this.fromStopSeq,
+    this.toStopSeq,
   });
 
   factory Trip.fromMap(Map<String, dynamic> map) {
@@ -113,7 +115,8 @@ class Trip {
       arrivalTime: hhmmToMinutes(map['toArrivalTime'] as String),
       // A boarding or alighting stop served only on some days narrows the
       // days this connection exists.
-      serviceDays: _serviceTypeToBitmask(map['serviceType'] as String?, tripCode) &
+      serviceDays:
+          _serviceTypeToBitmask(map['serviceType'] as String?, tripCode) &
           ((map['fromStopDays'] as int?) ?? _allDays) &
           ((map['toStopDays'] as int?) ?? _allDays),
       trainType: _mapServiceType((map['lineType'] as String?) ?? 'regular'),
@@ -122,6 +125,8 @@ class Trip {
           : null,
       tripCode: tripCode ?? '',
       fromStationName: map['fromStationName'] as String?,
+      fromStopSeq: map['fromStopSeq'] as int?,
+      toStopSeq: map['toStopSeq'] as int?,
     );
   }
 
@@ -154,20 +159,27 @@ class Trip {
   /// DB name of the boarding stop (null for whole-line listings).
   final String? fromStationName;
 
+  /// `stop_sequence` of the boarding and alighting stops (null for
+  /// whole-line listings, where the trip runs end to end).
+  final int? fromStopSeq;
+  final int? toStopSeq;
+
   Trip copyWith({bool? mayArriveLate}) => Trip(
-        id: id,
-        lineId: lineId,
-        trainNumber: trainNumber,
-        fullTrainNumber: fullTrainNumber,
-        departureTime: departureTime,
-        arrivalTime: arrivalTime,
-        serviceDays: serviceDays,
-        trainType: trainType,
-        approximatePrice: approximatePrice,
-        mayArriveLate: mayArriveLate ?? this.mayArriveLate,
-        tripCode: tripCode,
-        fromStationName: fromStationName,
-      );
+    id: id,
+    lineId: lineId,
+    trainNumber: trainNumber,
+    fullTrainNumber: fullTrainNumber,
+    departureTime: departureTime,
+    arrivalTime: arrivalTime,
+    serviceDays: serviceDays,
+    trainType: trainType,
+    approximatePrice: approximatePrice,
+    mayArriveLate: mayArriveLate ?? this.mayArriveLate,
+    tripCode: tripCode,
+    fromStationName: fromStationName,
+    fromStopSeq: fromStopSeq,
+    toStopSeq: toStopSeq,
+  );
 }
 
 String _mapServiceType(String s) {

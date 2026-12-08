@@ -169,6 +169,8 @@ class TripRepository {
         st_from.departure_time    AS fromDepartureTime,
         (SELECT s.name FROM stops s WHERE s.id = st_from.stop_id) AS fromStationName,
         st_to.arrival_time        AS toArrivalTime,
+        st_from.stop_sequence     AS fromStopSeq,
+        st_to.stop_sequence       AS toStopSeq,
         ${await _stopDays('st_from', 'fromStopDays')},
         ${await _stopDays('st_to', 'toStopDays')},
         (
@@ -272,6 +274,8 @@ class TripRepository {
         st_from.departure_time    AS fromDepartureTime,
         (SELECT s.name FROM stops s WHERE s.id = st_from.stop_id) AS fromStationName,
         st_to.arrival_time        AS toArrivalTime,
+        st_from.stop_sequence     AS fromStopSeq,
+        st_to.stop_sequence       AS toStopSeq,
         ${await _stopDays('st_from', 'fromStopDays')},
         ${await _stopDays('st_to', 'toStopDays')},
         (
